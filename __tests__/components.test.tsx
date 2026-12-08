@@ -8,45 +8,8 @@ import "@testing-library/jest-dom";
 
 // ── Header ────────────────────────────────────────────────────────────────────
 
-// Mock localStorage for ThemeToggle child
-beforeAll(() => {
-  Object.defineProperty(window, "localStorage", {
-    value: {
-      store: {} as Record<string, string>,
-      getItem(key: string) {
-        return this.store[key] ?? null;
-      },
-      setItem(key: string, value: string) {
-        this.store[key] = value;
-      },
-      removeItem(key: string) {
-        delete this.store[key];
-      },
-      clear() {
-        this.store = {};
-      },
-    },
-    writable: true,
-  });
-
-  Object.defineProperty(window, "matchMedia", {
-    writable: true,
-    value: jest.fn().mockImplementation((query: string) => ({
-      matches: query === "(prefers-color-scheme: dark)",
-      media: query,
-      onchange: null,
-      addListener: jest.fn(),
-      removeListener: jest.fn(),
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-      dispatchEvent: jest.fn(),
-    })),
-  });
-});
-
 import Header from "@/components/Header";
 import IconRenderer from "@/components/IconRenderer";
-import ThemeToggle from "@/components/ThemeToggle";
 
 describe("Header", () => {
   it("renders the P brand icon and title", () => {
@@ -116,20 +79,5 @@ describe("IconRenderer", () => {
     );
     const svg = container.querySelector("svg");
     expect(svg).toHaveClass("text-red-500");
-  });
-});
-
-// ── ThemeToggle ───────────────────────────────────────────────────────────────
-
-describe("ThemeToggle", () => {
-  it("renders without crashing", () => {
-    const { container } = render(<ThemeToggle />);
-    expect(container.firstChild).toBeTruthy();
-  });
-
-  it("renders a button with accessible aria-label after mount", () => {
-    render(<ThemeToggle />);
-    const btn = screen.getByRole("button");
-    expect(btn).toHaveAttribute("aria-label");
   });
 });
