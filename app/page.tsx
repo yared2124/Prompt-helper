@@ -42,7 +42,7 @@ export default function Home() {
   const { prompts, savePrompt, deletePrompt, clearAll, importPrompts } =
     useLibrary();
 
-  const addToast = (message: string, type: "success" | "info" = "success") => {
+  const addToast = (message: string, type: "success"| "info"= "success") => {
     const newToast: ToastMessage = {
       id: `toast_${Date.now()}_${Math.random()}`,
       message,
@@ -121,8 +121,8 @@ export default function Home() {
       text: "Implement a production-grade Binary Search Tree in Python 3.10 with full typing, delete/traversal operations, docstrings with Big-O complexity, and pytest tests.",
       badge: "Claude 3.7",
       iconName: "Code2",
-      iconColor: "dark:text-amber-400",
-      badgeColor: "dark:bg-amber-500/20 dark:text-amber-300",
+      iconColor: "",
+      badgeColor: "",
     },
     {
       label: "Next.js 14 JWT Auth",
@@ -132,8 +132,8 @@ export default function Home() {
       text: "Design a secure JWT authentication middleware in Next.js 14 App Router with HTTP-only refresh cookies, error boundaries, and rate limiting.",
       badge: "GPT-4o",
       iconName: "ShieldCheck",
-      iconColor: "dark:text-emerald-400",
-      badgeColor: "dark:bg-emerald-500/20 dark:text-emerald-300",
+      iconColor: "",
+      badgeColor: "",
     },
     {
       label: "Quantum Computing for 10yo",
@@ -143,8 +143,8 @@ export default function Home() {
       text: "Explain how quantum superposition and entanglement work using the coin-flip and magical dice analogies for a 10-year-old child.",
       badge: "Gemini 3.7",
       iconName: "Atom",
-      iconColor: "dark:text-blue-400",
-      badgeColor: "dark:bg-blue-500/20 dark:text-blue-300",
+      iconColor: "",
+      badgeColor: "",
     },
     {
       label: "Fast DP LeetCode Hard",
@@ -154,8 +154,8 @@ export default function Home() {
       text: "Solve the Traveling Salesperson Problem with bitmask dynamic programming in C++. Provide rigorous recurrence relation and space-optimized implementation.",
       badge: "DeepSeek R1",
       iconName: "Terminal",
-      iconColor: "dark:text-cyan-400",
-      badgeColor: "dark:bg-cyan-500/20 dark:text-cyan-300",
+      iconColor: "",
+      badgeColor: "",
     },
   ];
 
@@ -169,15 +169,15 @@ export default function Home() {
     if (domain) setSelectedDomain(domain);
     setSelectedStrategy(preset.strategyId);
     setUserInput(preset.text);
-    addToast(`Loaded "${preset.label}" preset!`, "info");
+    addToast(`Loaded "${preset.label}"preset!`, "info");
   };
 
   return (
-    <div className="min-h-screen relative bg-warm-grid transition-colors duration-300 selection:bg-amber-500/20 dark:selection:bg-emerald-500/30">
+    <div className="min-h-screen relative bg-warm-grid transition-colors duration-300 selection:bg-amber-500/20">
       {/* Background Solar Orb in Light Mode / Cyber Emerald Nebulae in Dark Mode */}
-      <div className="bg-orb w-[420px] h-[420px] bg-amber-300/60 dark:bg-emerald-600/30 top-[-80px] left-[-80px]" />
-      <div className="bg-orb w-80 h-80 bg-orange-200/50 dark:bg-teal-600/25 top-[35%] right-[-80px]" />
-      <div className="bg-orb w-72 h-72 bg-emerald-100/40 dark:bg-cyan-600/20 bottom-[10%] left-[15%]" />
+      <div className="bg-orb w-[420px] h-[420px] bg-amber-300/60 top-[-80px] left-[-80px]"/>
+      <div className="bg-orb w-80 h-80 bg-orange-200/50 top-[35%] right-[-80px]"/>
+      <div className="bg-orb w-72 h-72 bg-emerald-100/40 bottom-[10%] left-[15%]"/>
 
       {/* Global Header */}
       <Header
@@ -190,19 +190,19 @@ export default function Home() {
         <section className="text-center py-6 sm:py-10 space-y-5">
           {/* Eyebrow badge matching the image */}
           <div className="inline-flex items-center justify-center gap-2">
-            <span className="w-5 h-[2px] bg-[#C2671A] dark:bg-emerald-400" />
-            <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#C2671A] dark:text-emerald-400">
+            <span className="w-5 h-[2px] bg-[#C2671A]"/>
+            <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#C2671A]">
               AI Prompting
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif font-bold tracking-tight text-[#121E1B] dark:text-white leading-[1.12]">
-            Architect prompts <br className="hidden sm:inline" />
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif font-bold tracking-tight text-[#121E1B] leading-[1.12]">
+            Architect prompts <br className="hidden sm:inline"/>
             <span className="font-normal font-serif">under</span>{" "}
-            <span className="text-[#1A5343] dark:gradient-text">real constraints.</span>
+            <span className="text-[#1A5343]">real constraints.</span>
           </h1>
 
-          <p className="not-italic font-sans text-base sm:text-lg text-[#485450] dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="not-italic font-sans text-base sm:text-lg text-[#485450] max-w-2xl mx-auto leading-relaxed">
             Describe your goal in plain language. promptHelper turns it into a
             clear, structured prompt tailored to Claude, ChatGPT, Gemini, or
             DeepSeek.
@@ -210,17 +210,15 @@ export default function Home() {
 
           {/* Interactive 1-Click Demo Presets Bar */}
           <div className="pt-2 space-y-2.5">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#75827E] dark:text-slate-500 flex items-center justify-center gap-1.5">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#75827E] flex items-center justify-center gap-1.5">
               <span>Try 1-Click Interactive Showcase Presets:</span>
             </div>
             <div className="flex items-center justify-center gap-2 flex-wrap max-w-2xl mx-auto">
               {showcasePresets.map((preset) => (
                 <button
                   key={preset.label}
-                  type="button"
-                  onClick={() => applyPreset(preset)}
-                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-white/[0.03] border border-[#E6E1D7] dark:border-white/10 hover:border-[#121E1B]/40 dark:hover:border-white/20 text-xs font-semibold text-[#14201D] dark:text-slate-200 shadow-[0_2px_8px_-2px_rgba(20,30,25,0.04)] hover:shadow-md transition-all group"
-                >
+                  type="button"onClick={() => applyPreset(preset)}
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-[#E6E1D7] hover:border-[#121E1B]/40 text-xs font-semibold text-[#14201D] shadow-[0_2px_8px_-2px_rgba(20,30,25,0.04)] hover:shadow-md transition-all group">
                   <IconRenderer
                     name={preset.iconName}
                     size={13}
@@ -238,19 +236,18 @@ export default function Home() {
           {/* Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl mx-auto">
             {[
-              { label: "AI Engines Supported", value: "10+ Models" },
-              { label: "Domain Schemas", value: "12 Areas" },
-              { label: "Token Efficiency", value: "Saves 30-50%" },
-              { label: "Cloud Sync", value: "100% Private" },
+              { label: "AI Engines Supported", value: "10+ Models"},
+              { label: "Domain Schemas", value: "12 Areas"},
+              { label: "Token Efficiency", value: "Saves 30-50%"},
+              { label: "Cloud Sync", value: "100% Private"},
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="p-3 rounded-xl bg-white/80 dark:bg-white/[0.02] border border-[#E7E2D8] dark:border-white/5 text-center shadow-[0_2px_10px_-2px_rgba(20,30,25,0.03)]"
-              >
-                <div className="text-sm sm:text-base font-bold text-[#121E1B] dark:text-white">
+                className="p-3 rounded-xl bg-white/80 border border-[#E7E2D8] text-center shadow-[0_2px_10px_-2px_rgba(20,30,25,0.03)]">
+                <div className="text-sm sm:text-base font-bold text-[#121E1B]">
                   {stat.value}
                 </div>
-                <div className="text-[10px] text-[#717E7A] dark:text-slate-400">
+                <div className="text-[10px] text-[#717E7A]">
                   {stat.label}
                 </div>
               </div>
@@ -298,9 +295,9 @@ export default function Home() {
 
         {/* Error Alert */}
         {error && (
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 animate-fade-in">
-            <AlertCircle size={18} className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-            <div className="text-xs text-rose-700 dark:text-rose-300">
+          <div className="flex items-start gap-3 p-4 rounded-xl bg-rose-50 border border-rose-200 animate-fade-in">
+            <AlertCircle size={18} className="text-rose-600 shrink-0 mt-0.5"/>
+            <div className="text-xs text-rose-700">
               <span className="font-bold block mb-0.5">Generation Encountered an Issue:</span>
               <p>{error}</p>
             </div>
@@ -310,9 +307,7 @@ export default function Home() {
         {/* Step 4: Optimized Prompt Output */}
         {(result || isLoading) && (
           <section
-            id="prompt-output"
-            className="glass-card rounded-2xl p-5 sm:p-6"
-          >
+            id="prompt-output"className="glass-card rounded-2xl p-5 sm:p-6">
             <PromptOutput
               result={result}
               selectedAI={selectedAI}
@@ -328,8 +323,8 @@ export default function Home() {
         )}
 
         {/* Footer */}
-        <footer className="text-center py-8 border-t border-slate-200 dark:border-white/10">
-          <p className="text-xs text-[#121E1B] dark:text-slate-400">
+        <footer className="text-center py-8 border-t border-slate-200">
+          <p className="text-xs text-[#121E1B]">
             © 2026 prompt Helper. All rights reserved.
           </p>
         </footer>
