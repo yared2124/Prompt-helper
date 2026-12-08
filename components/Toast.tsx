@@ -5,7 +5,7 @@ import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
 
 export interface ToastMessage {
   id: string;
-  type: "success" | "error" | "info";
+  type: "success"| "error"| "info";
   message: string;
 }
 
@@ -39,19 +39,18 @@ function ToastItem({
   }, [toast.id, onDismiss]);
 
   const icons = {
-    success: <CheckCircle2 size={18} className="text-emerald-500 shrink-0" />,
-    error: <AlertCircle size={18} className="text-rose-500 shrink-0" />,
-    info: <Info size={18} className="text-indigo-500 shrink-0" />,
+    success: <CheckCircle2 size={18} className="text-emerald-500 shrink-0"/>,
+    error: <AlertCircle size={18} className="text-rose-500 shrink-0"/>,
+    info: <Info size={18} className="text-indigo-500 shrink-0"/>,
   };
 
   return (
-    <div className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl glass-card border border-slate-200 dark:border-white/10 shadow-xl shadow-black/10 dark:shadow-black/40 text-sm font-medium text-slate-800 dark:text-slate-100 animate-slide-up">
+    <div className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl glass-card border border-slate-200 shadow-xl shadow-black/10 text-sm font-medium text-slate-800 animate-slide-up">
       {icons[toast.type]}
       <span className="flex-1 text-xs leading-relaxed">{toast.message}</span>
       <button
         onClick={() => onDismiss(toast.id)}
-        className="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
-      >
+        className="text-slate-400 hover:text-slate-600 transition-colors">
         <X size={14} />
       </button>
     </div>

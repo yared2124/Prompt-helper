@@ -20,7 +20,7 @@ interface PromptLibraryProps {
   onLoad: (prompt: GeneratedPrompt) => void;
   isOpen: boolean;
   onClose: () => void;
-  onShowToast: (message: string, type: "success" | "info") => void;
+  onShowToast: (message: string, type: "success"| "info") => void;
 }
 
 export default function PromptLibrary({
@@ -43,7 +43,7 @@ export default function PromptLibrary({
         p.originalInput.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.enhancedPrompt.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.domain.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesAI = selectedAI === "all" || p.aiModel === selectedAI;
+      const matchesAI = selectedAI === "all"|| p.aiModel === selectedAI;
       return matchesSearch && matchesAI;
     });
   }, [prompts, searchQuery, selectedAI]);
@@ -97,20 +97,19 @@ export default function PromptLibrary({
     <div className="fixed inset-0 z-50 flex">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"onClick={onClose}
       />
 
       {/* Drawer Container */}
-      <div className="relative ml-auto h-full w-full max-w-lg bg-[#FAF7F2] dark:bg-[#090b17] border-l border-[#E7E2D8] dark:border-white/10 shadow-2xl flex flex-col z-10 animate-slide-left">
+      <div className="relative ml-auto h-full w-full max-w-lg bg-[#FAF7F2] border-l border-[#E7E2D8] shadow-2xl flex flex-col z-10 animate-slide-left">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E7E2D8] dark:border-white/10 flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-[#E7E2D8] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookmarkCheck size={20} className="text-[#121E1B] dark:text-emerald-400" />
-            <h3 className="font-bold text-base text-[#121E1B] dark:text-white font-serif">
+            <BookmarkCheck size={20} className="text-[#121E1B]"/>
+            <h3 className="font-bold text-base text-[#121E1B] font-serif">
               Prompt Library
             </h3>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-[#EFECE4] dark:bg-emerald-500/20 font-mono text-[#121E1B] dark:text-emerald-300 font-semibold">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[#EFECE4] font-mono text-[#121E1B] font-semibold">
               {prompts.length}
             </span>
           </div>
@@ -119,49 +118,37 @@ export default function PromptLibrary({
             {prompts.length > 0 && (
               <button
                 onClick={handleExportJSON}
-                className="p-1.5 rounded-lg text-[#717E7A] hover:text-[#121E1B] dark:hover:text-white transition-colors"
-                title="Backup Library as JSON"
-              >
+                className="p-1.5 rounded-lg text-[#717E7A] hover:text-[#121E1B] transition-colors"title="Backup Library as JSON">
                 <Download size={16} />
               </button>
             )}
 
             <label
-              className="p-1.5 rounded-lg text-[#717E7A] hover:text-[#121E1B] dark:hover:text-white transition-colors cursor-pointer"
-              title="Import Library from JSON"
-            >
+              className="p-1.5 rounded-lg text-[#717E7A] hover:text-[#121E1B] transition-colors cursor-pointer"title="Import Library from JSON">
               <Upload size={16} />
               <input
-                type="file"
-                accept=".json"
-                className="hidden"
-                onChange={handleImportJSON}
+                type="file"accept=".json"className="hidden"onChange={handleImportJSON}
               />
             </label>
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#717E7A] hover:text-[#121E1B] dark:hover:text-white transition-colors"
-            >
+              className="p-1.5 rounded-lg text-[#717E7A] hover:text-[#121E1B] transition-colors">
               <X size={18} />
             </button>
           </div>
         </div>
 
         {/* Search & Filter Strip */}
-        <div className="p-4 border-b border-[#E7E2D8] dark:border-white/10 space-y-2 bg-white/60 dark:bg-white/[0.02]">
+        <div className="p-4 border-b border-[#E7E2D8] space-y-2 bg-white/60">
           <div className="relative">
             <Search
               size={14}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#859490]"
-            />
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#859490]"/>
             <input
-              type="text"
-              placeholder="Search prompts or domain..."
-              value={searchQuery}
+              type="text"placeholder="Search prompts or domain..."value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-white dark:bg-white/5 border border-[#E7E2D8] dark:border-white/10 text-[#121E1B] dark:text-slate-200 placeholder-[#98A6A2] focus:outline-none focus:border-[#121E1B]"
-            />
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-white border border-[#E7E2D8] text-[#121E1B] placeholder-[#98A6A2] focus:outline-none focus:border-[#121E1B]"/>
           </div>
 
           {uniqueAIs.length > 1 && (
@@ -172,10 +159,7 @@ export default function PromptLibrary({
               <button
                 onClick={() => setSelectedAI("all")}
                 className={`px-2 py-0.5 rounded-md text-[11px] font-medium ${
-                  selectedAI === "all"
-                    ? "bg-[#121E1B] text-white"
-                    : "bg-[#EFECE4] dark:bg-white/10 text-[#485450] dark:text-slate-300"
-                }`}
+                  selectedAI === "all"? "bg-[#121E1B] text-white": "bg-[#EFECE4] text-[#485450]"}`}
               >
                 All
               </button>
@@ -185,9 +169,7 @@ export default function PromptLibrary({
                   onClick={() => setSelectedAI(ai)}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-medium capitalize ${
                     selectedAI === ai
-                      ? "bg-[#121E1B] text-white"
-                      : "bg-[#EFECE4] dark:bg-white/10 text-[#485450] dark:text-slate-300"
-                  }`}
+                      ? "bg-[#121E1B] text-white": "bg-[#EFECE4] text-[#485450]"}`}
                 >
                   {ai}
                 </button>
@@ -200,28 +182,26 @@ export default function PromptLibrary({
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {filteredPrompts.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center">
-              <BookmarkCheck size={40} className="text-[#A2B0AC] dark:text-slate-700 mb-3" />
-              <p className="text-[#121E1B] dark:text-slate-400 font-semibold text-sm">
-                {searchQuery ? "No matching prompts found" : "No saved prompts yet"}
+              <BookmarkCheck size={40} className="text-[#A2B0AC] mb-3"/>
+              <p className="text-[#121E1B] font-semibold text-sm">
+                {searchQuery ? "No matching prompts found": "No saved prompts yet"}
               </p>
-              <p className="text-[#717E7A] dark:text-slate-600 text-xs mt-1 max-w-xs">
+              <p className="text-[#717E7A] text-xs mt-1 max-w-xs">
                 {searchQuery
-                  ? "Try searching with different keywords"
-                  : "Generate any prompt and click the bookmark button to save it locally in your browser."}
+                  ? "Try searching with different keywords": "Generate any prompt and click the bookmark button to save it locally in your browser."}
               </p>
             </div>
           ) : (
             filteredPrompts.map((p) => (
               <div
                 key={p.id}
-                className="p-3.5 rounded-xl border border-[#E7E2D8] dark:border-white/10 bg-white dark:bg-white/[0.02] hover:border-[#121E1B]/30 dark:hover:border-white/20 transition-all space-y-2.5 shadow-[0_2px_8px_-2px_rgba(20,30,25,0.03)]"
-              >
+                className="p-3.5 rounded-xl border border-[#E7E2D8] bg-white hover:border-[#121E1B]/30 transition-all space-y-2.5 shadow-[0_2px_8px_-2px_rgba(20,30,25,0.03)]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F4EFE6] dark:bg-emerald-950/50 text-[#14201D] dark:text-emerald-300">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F4EFE6] text-[#14201D]">
                       {p.aiProvider}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#E7E2D8] dark:bg-white/10 font-medium text-[#44524E] dark:text-slate-300">
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#E7E2D8] font-medium text-[#44524E]">
                       {p.domain}
                     </span>
                   </div>
@@ -230,11 +210,11 @@ export default function PromptLibrary({
                   </span>
                 </div>
 
-                <p className="text-xs text-[#55635F] dark:text-slate-400 italic line-clamp-1">
+                <p className="text-xs text-[#55635F] italic line-clamp-1">
                   &ldquo;{p.originalInput}&rdquo;
                 </p>
 
-                <p className="text-xs font-mono text-[#121E1B] dark:text-slate-200 line-clamp-3 leading-relaxed bg-[#FAF7F2] dark:bg-black/30 p-2.5 rounded-lg border border-[#E7E2D8] dark:border-white/5">
+                <p className="text-xs font-mono text-[#121E1B] line-clamp-3 leading-relaxed bg-[#FAF7F2] p-2.5 rounded-lg border border-[#E7E2D8]">
                   {p.enhancedPrompt}
                 </p>
 
@@ -244,27 +224,21 @@ export default function PromptLibrary({
                       onClick={() => handleCopy(p)}
                       className={`flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg font-medium transition-all ${
                         copiedId === p.id
-                          ? "bg-[#121E1B] text-white dark:bg-emerald-600 dark:text-white"
-                          : "bg-[#F4EFE6] dark:bg-white/10 text-[#14201D] dark:text-slate-200 hover:bg-[#EAE4D8] dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300"
-                      }`}
+                          ? "bg-[#121E1B] text-white": "bg-[#F4EFE6] text-[#14201D] hover:bg-[#EAE4D8]"}`}
                     >
-                      <Copy size={12} className="text-[#14201D] dark:text-emerald-400" />
-                      <span>{copiedId === p.id ? "Copied!" : "Copy"}</span>
+                      <Copy size={12} className="text-[#14201D]"/>
+                      <span>{copiedId === p.id ? "Copied!": "Copy"}</span>
                     </button>
                     <button
                       onClick={() => onLoad(p)}
-                      className="text-xs px-2.5 py-1.5 rounded-lg font-medium bg-[#121E1B] text-white hover:bg-[#1E332E] dark:bg-white/10 dark:hover:bg-white/20 transition-colors"
-                    >
+                      className="text-xs px-2.5 py-1.5 rounded-lg font-medium bg-[#121E1B] text-white hover:bg-[#1E332E] transition-colors">
                       Load into Editor
                     </button>
                   </div>
 
                   <button
                     onClick={() => onDelete(p.id)}
-                    className="p-1.5 rounded-lg text-[#879692] hover:text-rose-600 hover:bg-rose-50 dark:text-rose-400/80 dark:hover:text-rose-300 dark:hover:bg-rose-950/40 transition-colors"
-                    title="Delete prompt"
-                    aria-label="Delete prompt from library"
-                  >
+                    className="p-1.5 rounded-lg text-[#879692] hover:text-rose-600 hover:bg-rose-50 transition-colors"title="Delete prompt"aria-label="Delete prompt from library">
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -275,7 +249,7 @@ export default function PromptLibrary({
 
         {/* Footer with Clear All */}
         {prompts.length > 0 && (
-          <div className="p-3 border-t border-[#E7E2D8] dark:border-white/10 flex items-center justify-between bg-white dark:bg-white/[0.02]">
+          <div className="p-3 border-t border-[#E7E2D8] flex items-center justify-between bg-white">
             <span className="text-[11px] text-[#717E7A]">
               Stored locally in browser
             </span>
@@ -286,8 +260,7 @@ export default function PromptLibrary({
                   onShowToast("Prompt library cleared", "info");
                 }
               }}
-              className="text-[11px] text-rose-600 hover:underline font-medium"
-            >
+              className="text-[11px] text-rose-600 hover:underline font-medium">
               Clear all prompts
             </button>
           </div>
