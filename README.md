@@ -22,7 +22,6 @@ You pick a target model, a domain, and an optimization strategy. The app generat
 - **Analysis.** Estimated token counts before and after, and checks for a role, constraints and an output format.
 - **Local library.** Save prompts in your browser, then import or export them as JSON. Nothing is stored on a server.
 - **Export and launch.** Copy the prompt, download it as Markdown or JSON, or copy it and open the target model's website.
-- **Light and dark themes.** The choice is saved in your browser.
 
 ## Tech stack
 
@@ -88,7 +87,7 @@ app/
     generate/      Build a prompt from a request
     refine/        Apply a refinement instruction to a prompt
     test-prompt/   Run a prompt against the model (sandbox)
-  layout.tsx       Root layout, fonts, metadata, theme script
+  layout.tsx       Root layout, fonts, metadata
   page.tsx         Main application page
 components/        UI components (selectors, input, output, library)
 data/              Model, domain, strategy and refinement definitions
