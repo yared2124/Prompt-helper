@@ -14,6 +14,8 @@
 
 </div>
 
+![promptHelper home page](docs/screenshot.jpg)
+
 ---
 
 ## Table of Contents
